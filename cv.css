@@ -52,6 +52,8 @@ body{
   font-size:12px; font-weight:500; letter-spacing:.14em; text-transform:uppercase;
   color:var(--dim); white-space:nowrap;
 }
+/* .right — исторически правая группа. С 26.11.2026 по решению заказчика
+   языки и кнопки стоят слева, как на главной, а имя ушло вправо. */
 .top .right{display:flex;align-items:center;gap:clamp(10px,1.6vw,22px)}
 
 .lang{display:flex;align-items:center;gap:.45em;font-size:12px;font-weight:500;letter-spacing:.1em}
@@ -255,9 +257,10 @@ a:visited{color:inherit}
   .item p,.row .v p,.job p{font-size:14px}
 }
 
-/* Совсем узкие телефоны: имя в шапке уступает место переключателю языков —
-   на 320 px три элемента в строку не помещаются, а язык нужнее. */
-@media (max-width:380px){
+/* Телефоны: имя в шапке уступает место языкам и кнопкам. С кнопкой
+   Video CV (26.11.2026) в строке четыре элемента, и на 390 px имя
+   обрезалось — порог поднят с 380 до 560 px. */
+@media (max-width:560px){
   .top .who{display:none}
-  .top{justify-content:flex-end}
+  .top{justify-content:flex-start}
 }
